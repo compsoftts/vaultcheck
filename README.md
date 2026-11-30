@@ -52,6 +52,15 @@ if not report.ok:
     print(report.summary())
 ```
 
+## Architecture
+
+- `hashing.py` hashes a single file in chunks with any `hashlib` algorithm. It has no other dependencies.
+- `manifest.py` defines the `Manifest` and `Entry` models, walks a directory tree, builds manifests (with optional incremental reuse) and saves or loads them as JSON. It uses `hashing.py`.
+- `compare.py` defines `Report` and compares two manifests, or verifies a directory against one. It uses `manifest.py`.
+- `cli.py` is the command line front end. It only parses arguments and prints reports, and calls the other three modules.
+
+The dependency direction is one way: `cli` to `compare` to `manifest` to `hashing`. Nothing imports upward, so each layer can be tested on its own.
+
 ## Design notes
 
 - **Verification always rehashes.** Incremental mode is only for *building* manifests; if it
