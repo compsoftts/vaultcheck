@@ -14,4 +14,5 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: ruff check .
       - run: mypy src
+      - run: pip install pip-audit && pip-audit --skip-editable
       - run: pytest --cov=vaultcheck --cov-report=term-missing --cov-fail-under=90
